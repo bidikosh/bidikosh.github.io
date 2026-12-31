@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIDIKOSH (बिदिकोश) — Personal Finance &amp; Land Utility App</title>
+  <meta name="description" content="BIDIKOSH (बिदिकोश) is India's all-in-one Personal Finance &amp; Land Utility Android app: Khata, Stock &amp; F&amp;O Trade Journal, Salary/NPS/SIP/EMI Ledger, Notes, 6-in-1 Land Calculator &amp; Cloud Sync." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 12%, rgba(238, 198, 92, 0.14), transparent 36%),
+        linear-gradient(180deg, #020617 0%, #042f2e 55%, #020617 100%);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      backdrop-filter: blur(12px);
+    }
+    .gold-gradient {
+      background: linear-gradient(90deg, #fde68a 0%, #eec65c 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-color: #eec65c;
+      color: #ffffff;
+      box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-emerald-500/20 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-3 text-left focus:outline-none">
+        <img src="data:image/jpeg;base64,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" alt="BIDIKOSH Logo" class="w-10 h-10 rounded-xl border border-amber-300/50 object-cover shadow-md" />
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">BIDIKOSH</span>
+          <span class="block text-[11px] font-medium text-amber-300 tracking-wide">बिदिकोश • Finance &amp; Land</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <button type="button" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-emerald-950/80 transition">Home</button>
+        <button type="button" data-nav="features" class="nav-btn px-3.5 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-emerald-950/80 transition">6 Tools</button>
+        <button type="button" data-nav="channels" class="nav-btn px-3.5 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-emerald-950/80 transition">Channels</button>
+        <button type="button" data-nav="privacy" class="nav-btn px-3.5 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-emerald-950/80 transition">Privacy Policy</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="headerDownloadBtn" class="px-3.5 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-900/40 transition">
+          Get App
+        </button>
+        <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-emerald-500/30 text-slate-200 hover:bg-emerald-950/70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-emerald-500/20 bg-slate-950 px-4 py-3 space-y-1">
+      <button type="button" data-nav="home" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-emerald-950/80">Home</button>
+      <button type="button" data-nav="features" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-emerald-950/80">6 Powerful Tools</button>
+      <button type="button" data-nav="channels" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-emerald-950/80">Official Channels (6)</button>
+      <button type="button" data-nav="privacy" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-amber-300 hover:bg-emerald-950/80">Privacy Policy (Play Store)</button>
+    </div>
+  </header>
+
+  <!-- MAIN LANDING VIEW -->
+  <main id="homeView" class="flex-1">
+    <!-- Hero Section -->
+    <section class="hero-bg pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 border-b border-emerald-500/15">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Made for India 🇮🇳 • 100% Offline + Cloud Sync</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          पैसा, शेयर और ज़मीन—<br />
+          <span class="gold-gradient">सब 1 ही स्मार्ट ऐप में!</span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <strong class="text-white">BIDIKOSH (बिदिकोश)</strong> combines Party &amp; Month Khata, Stock &amp; F&amp;O Trade Journal, Salary/DA/NPS &amp; SIP/EMI Ledger, Offline Notes, and a 6-in-1 Land Calculator with 6-Digit Email OTP Cloud Sync.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button type="button" id="heroDownloadBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base shadow-xl shadow-emerald-900/50 transition flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+            </svg>
+            <span>Download BIDIKOSH App</span>
+          </button>
+
+          <button type="button" id="heroExploreBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-amber-300/40 text-amber-200 font-semibold text-base transition">
+            Explore 6 Tools ↓
+          </button>
+        </div>
+
+        <!-- Quick Highlights Strip -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-300">6-in-1</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">All-in-One App</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">1-Tap PDF</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">Reports &amp; Master PDF</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-300">Local Laggi</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">Bigha • Kattha • Dhur</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">Email OTP</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">Secure Cloud Sync</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 6-Tool Explorer -->
+    <section id="featuresSection" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Inside BIDIKOSH</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">6 Powerful Tools, Zero Clutter</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-400">Tap any section below to inspect every feature included inside the app.</p>
+      </div>
+
+      <!-- Feature Tabs -->
+      <div id="featureTabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8"></div>
+
+      <!-- Active Feature Panel -->
+      <div id="featureDetailCard" class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl"></div>
+    </section>
+
+    <!-- All 6 Official Channels Section -->
+    <section id="channelsSection" class="py-16 sm:py-20 px-4 sm:px-6 bg-slate-950/80 border-y border-emerald-500/15">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Official Community</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Connect with BIDIKOSH</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-400">Follow all 6 official channels for video tutorials, app updates, and direct support.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="https://youtube.com/@bidikosh" target="_blank" rel="noopener noreferrer" class="glass-card hover:border-emerald-400/60 rounded-2xl p-5 flex items-center gap-4 transition group">
+            <div class="w-12 h-12 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-2xl shrink-0">▶️</div>
+            <div class="min-w-0">
+              <div class="font-bold text-white group-hover:text-emerald-300 transition">YouTube</div>
+              <div class="text-xs text-slate-400 truncate">@bidikosh • Video Tutorials</div>
+            </div>
+          </a>
+
+          <a href="https://t.me/bidikosh_app" target="_blank" rel="noopener noreferrer" class="glass-card hover:border-emerald-400/60 rounded-2xl p-5 flex items-center gap-4 transition group">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl shrink-0">✈️</div>
+            <div class="min-w-0">
+              <div class="font-bold text-white group-hover:text-emerald-300 transition">Telegram Channel</div>
+              <div class="text-xs text-slate-400 truncate">@bidikosh_app • Updates &amp; Beta</div>
+            </div>
+          </a>
+
+          <a href="https://whatsapp.com/channel/0029VbEJBVoJZg4EiuaWV42t" target="_blank" rel="noopener noreferrer" class="glass-card hover:border-emerald-400/60 rounded-2xl p-5 flex items-center gap-4 transition group">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl shrink-0">💬</div>
+            <div class="min-w-0">
+              <div class="font-bold text-white group-hover:text-emerald-300 transition">WhatsApp Channel</div>
+              <div class="text-xs text-slate-400 truncate">BIDIKOSH Official Alerts</div>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/bidikosh?bqrl=Z3doNzZrcGNmN2Q3" target="_blank" rel="noopener noreferrer" class="glass-card hover:border-emerald-400/60 rounded-2xl p-5 flex items-center gap-4 transition group">
+            <div class="w-12 h-12 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-2xl shrink-0">📸</div>
+            <div class="min-w-0">
+              <div class="font-bold text-white group-hover:text-emerald-300 transition">Instagram</div>
+              <div class="text-xs text-slate-400 truncate">@bidikosh • Reels &amp; Tips</div>
+            </div>
+          </a>
+
+          <a href="https://www.facebook.com/share/1AB8yKPRJP/" target="_blank" rel="noopener noreferrer" class="glass-card hover:border-emerald-400/60 rounded-2xl p-5 flex items-center gap-4 transition group">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-2xl shrink-0">📘</div>
+            <div class="min-w-0">
+              <div class="font-bold text-white group-hover:text-emerald-300 transition">Facebook Page</div>
+              <div class="text-xs text-slate-400 truncate">BIDIKOSH Official Page</div>
+            </div>
+          </a>
+
+          <a href="https://x.com/bidikosh" target="_blank" rel="noopener noreferrer" class="glass-card hover:border-emerald-400/60 rounded-2xl p-5 flex items-center gap-4 transition group">
+            <div class="w-12 h-12 rounded-xl bg-slate-500/15 border border-slate-500/30 flex items-center justify-center text-2xl shrink-0">🐦</div>
+            <div class="min-w-0">
+              <div class="font-bold text-white group-hover:text-emerald-300 transition">X (Twitter)</div>
+              <div class="text-xs text-slate-400 truncate">@bidikosh • Quick Updates</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="mt-8 text-center">
+          <p class="text-sm text-slate-400">
+            Official Support Email:
+            <a href="mailto:bidikosh@gmail.com" class="text-amber-300 hover:underline font-semibold">bidikosh@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-8">Frequently Asked Questions</h2>
+      <div id="faqList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- PRIVACY POLICY VIEW (Direct hash route: #privacy — Play Store Ready) -->
+  <main id="privacyView" class="hidden flex-1 py-12 sm:py-16 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <button type="button" id="backToHomeBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/30 text-sm font-medium text-emerald-300 transition">
+          ← Back to Home
+        </button>
+        <button type="button" id="copyPrivacyUrlBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/40 text-sm font-medium text-emerald-200 transition">
+          Copy Privacy Policy Link
+        </button>
+      </div>
+
+      <article class="glass-card rounded-3xl p-6 sm:p-10 space-y-6 text-slate-300 leading-relaxed">
+        <div class="border-b border-emerald-500/20 pb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/35 text-emerald-300 text-xs font-semibold mb-3">Google Play Store Compliant</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Privacy Policy — BIDIKOSH</h1>
+          <p class="mt-2 text-sm text-slate-400">Effective Date: December 31, 2026 &nbsp;|&nbsp; App Name: BIDIKOSH (Personal Finance &amp; Land Utility)</p>
+        </div>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">1. Overview</h2>
+          <p>
+            BIDIKOSH ("we", "our", or "the App") respects your privacy and is committed to protecting your personal and financial records. This Privacy Policy explains what information is collected, how it is used, how it is stored, and how you can request deletion of your data.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">2. Information We Collect</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">Account &amp; Authentication Data:</strong> Your email address when you sign in using 6-Digit Email OTP for optional cloud backup and multi-device sync.</li>
+            <li><strong class="text-white">User-Entered App Data:</strong> Records that you voluntarily create inside BIDIKOSH, including Khata party entries (names, phone numbers, transaction amounts, due dates), Trade journal entries, Salary/SIP/EMI Ledger calculations, personal Notes/drawings, and Land Calculator / Plot Portfolio records.</li>
+            <li><strong class="text-white">Local Storage First:</strong> BIDIKOSH works offline-first and stores your data locally on your device. Cloud sync occurs only when you sign in and sync your account.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">3. How We Use Your Information</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>To authenticate your account securely via Email OTP.</li>
+            <li>To back up, restore, and synchronize your Khata, Trade, Ledger, Note, and Land records across your devices.</li>
+            <li>To generate downloadable PDF reports (Party, Month, Combo, Salary, EMI, Plot, and Master Reports) on your device.</li>
+            <li>To open your phone's dialer, SMS app, or WhatsApp app <em>only when you explicitly tap</em> a call or payment reminder button. BIDIKOSH does not read your SMS inbox or send messages automatically in the background.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">4. Data Sharing &amp; Third Parties</h2>
+          <p>
+            We <strong class="text-white">do not sell, rent, or trade</strong> your personal or financial data to any third party or advertising network. Cloud backup infrastructure is used solely to store and sync your encrypted account data securely. External market links (such as FII/DII or TradingView) open third-party websites governed by their own privacy policies.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">5. Data Security &amp; Retention</h2>
+          <p>
+            All cloud transmissions occur over encrypted HTTPS connections. Deleted items inside the app may temporarily remain in the in-app Recycle Bin until you permanently clear them. We retain cloud-synced records only for as long as your account remains active.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">6. Account &amp; Data Deletion Request</h2>
+          <p>
+            You can delete your local data anytime by clearing app storage or uninstalling BIDIKOSH. To permanently delete your cloud-synced account and all associated server records, send an email from your registered email address to
+            <a href="mailto:bidikosh@gmail.com?subject=BIDIKOSH%20Account%20%26%20Data%20Deletion%20Request" class="text-amber-300 hover:underline font-semibold">bidikosh@gmail.com</a>
+            with the subject <em>"BIDIKOSH Account &amp; Data Deletion Request"</em>. Verified requests are processed within 7 working days.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">7. Children's Privacy</h2>
+          <p>
+            BIDIKOSH is a personal finance and land utility tool intended for general adult users and is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-white">8. Policy Updates &amp; Contact</h2>
+          <p>
+            We may update this Privacy Policy from time to time as new features are added. Any updates will be reflected on this page with a revised effective date. For any privacy questions, contact us at:
+          </p>
+          <p class="text-white font-semibold">
+            Developer Support — BIDIKOSH<br />
+            Email: <a href="mailto:bidikosh@gmail.com" class="text-amber-300 hover:underline">bidikosh@gmail.com</a>
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-emerald-500/20 bg-slate-950 py-8 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <img src="data:image/jpeg;base64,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" alt="BIDIKOSH" class="w-7 h-7 rounded-lg object-cover border border-amber-300/40" />
+        <span>© 2026 <strong class="text-white">BIDIKOSH (बिदिकोश)</strong>. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button type="button" data-nav="home" class="nav-btn hover:text-emerald-300 transition">Home</button>
+        <button type="button" data-nav="privacy" class="nav-btn hover:text-amber-300 transition font-medium">Privacy Policy</button>
+        <a href="mailto:bidikosh@gmail.com" class="hover:text-emerald-300 transition">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download / Beta Access Modal -->
+  <div id="downloadModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full rounded-3xl p-6 sm:p-7 relative shadow-2xl border border-emerald-400/40">
+      <button type="button" id="closeModalBtn" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">✕</button>
+      <div class="flex items-center gap-3 mb-4">
+        <img src="data:image/jpeg;base64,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" alt="BIDIKOSH" class="w-12 h-12 rounded-2xl border border-amber-300/50 object-cover" />
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Get BIDIKOSH Android App</h3>
+          <p class="text-xs text-emerald-300">Personal Finance &amp; Land Utility</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-300 leading-relaxed mb-5">
+        BIDIKOSH is currently rolling out on Google Play Store (Closed Beta). Join our official Telegram or WhatsApp Channel to get the verified APK download link and early Play Store tester invite immediately.
+      </p>
+
+      <!-- NOTE FOR DEVELOPER: Once Play Store URL is live, replace href below with your Play Store link -->
+      <div class="space-y-3">
+        <a href="https://t.me/bidikosh_app" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+          <span>✈️ Download via Official Telegram</span>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbEJBVoJZg4EiuaWV42t" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-500/30 text-emerald-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
+          <span>💬 Join WhatsApp Channel for Updates</span>
+        </a>
+      </div>
+
+      <p class="mt-4 text-[11px] text-slate-400 text-center">
+        Need help installing? Write to <a href="mailto:bidikosh@gmail.com" class="text-amber-300 underline">bidikosh@gmail.com</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-emerald-600 text-white text-sm font-semibold shadow-xl"></div>
+
+  <script>
+    const FEATURES = [
+      {
+        id: 'khata',
+        icon: '📒',
+        label: 'Khata',
+        badge: '1 / 6 • Party & Month Hisab',
+        title: 'Smart Khata & Payment Reminders',
+        desc: 'Keep every customer, friend, or business transaction organized with crystal-clear You Gave, You Got, and Net Balance tracking.',
+        points: [
+          'Party View & Month View with instant search and color-coded balances',
+          'Add Party with +91 mobile number, tap-to-call pills & Due Date badges',
+          '1-Tap WhatsApp & SMS payment reminders directly from party cards',
+          'Export 3 clean PDF reports: Party Report, Month Report & Combo Report'
+        ]
+      },
+      {
+        id: 'trade',
+        icon: '📈',
+        label: 'Trade',
+        badge: '2 / 6 • Stock & F&O Journal',
+        title: 'Trading Journal & Pre-Trade Calculator',
+        desc: 'Track Delivery, Intraday, and Options trades with exact turnover, brokerage/charges, and pre-trade risk calculations.',
+        points: [
+          'Dedicated tabs for Delivery, Intraday, Option, and Calculate',
+          '4-Column Analytics showing Deposit/Withdraw, Turnover, Charges & Net P/L',
+          'Built-in Buy/Sell P/L, Stop-Loss %, Target % & Average Price Qty calculator',
+          'Clean Report & Analytics PDF exports for tax and performance review'
+        ]
+      },
+      {
+        id: 'ledger',
+        icon: '💼',
+        label: 'Ledger',
+        badge: '3 / 6 • 3-in-1 Finance Suite',
+        title: 'Salary, NPS, SIP/FD & Loan EMI Planner',
+        desc: 'Everything salaried professionals and investors need—from DA & NPS calculations to SIP goals and Loan Prepayment planning.',
+        points: [
+          'SALARY: Basic, DA %, Arrear, HRA, GIS, NPS Self (10%) & Gov (14%) + PDF',
+          'SIP / FD: SIP, Goal Amount, Lumpsum, FD & Date-to-Date Interest calculator',
+          'EMI: Loan EMI, Extra EMI & Prepayment savings with Yearly Summary PDF',
+          'Monthly expense tracking with instant net-in-hand breakdown'
+        ]
+      },
+      {
+        id: 'note',
+        icon: '📝',
+        label: 'Note',
+        badge: '4 / 6 • Offline Notes & Sketch',
+        title: 'Fast Offline Notes, Checklists & Drawing',
+        desc: 'Capture quick ideas, shopping/work checklists, image notes, and free-hand plot sketches—even without internet.',
+        points: [
+          'Clean masonry grid for text notes, checklists, and pinned reminders',
+          'Attach image notes or draw free-hand sketches directly inside the app',
+          'Works 100% offline with automatic cloud sync when online',
+          'Protected with Recycle Bin so accidental deletes can be restored'
+        ]
+      },
+      {
+        id: 'land',
+        icon: '📏',
+        label: 'Land',
+        badge: '5 / 6 • 6-in-1 Land Calc + Plot ROI',
+        title: '6-in-1 Land Calculator & Plot Portfolio',
+        desc: 'Built specifically for Indian land measurements—enter your local Laggi in Hath and get accurate Bigha, Kattha, Dhur & Dismil in 10 seconds.',
+        points: [
+          '6-in-1 Modes: AREA, REVERSE (with 4-Side Plot), REGISTRY, BRICK, UNITS & POINTS',
+          'Custom local Laggi (Hath) → Bigha, Kattha, Dhur, Dismil, Sq. Hath & Sq. Kadi',
+          'Plot Investment Portfolio tracking Market Value, Invested Cost, ROI % & Net P/L',
+          '1-Tap Plot & Land Calculation PDF report ready to share'
+        ]
+      },
+      {
+        id: 'security',
+        icon: '🔒',
+        label: 'Security',
+        badge: '6 / 6 • Cloud Sync & Master PDF',
+        title: 'Email OTP Security & All-Section Master PDF',
+        desc: 'Your financial and property records stay private on your device and stay safely backed up whenever you enable Cloud Sync.',
+        points: [
+          'Passwordless 6-Digit Email OTP login with live Synced status badge',
+          'All-Section Master PDF report combining your key summaries in one file',
+          'Built-in Recycle Bin, UPI/Bank payment settings & language support',
+          'Quick access to FII/DII market data and TradingView charts'
+        ]
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Kya BIDIKOSH bina internet (offline) ke bhi kaam karta hai?',
+        a: 'Haan! BIDIKOSH offline-first app hai. Aap bina internet ke Khata, Land Calculator, Ledger, Trade aur Notes use kar sakte hain, aur internet milne par data Cloud Sync ho jata hai.'
+      },
+      {
+        q: 'Kya isme Bihar/UP/Jharkhand ki alag-alag Laggi (Hath) support hoti hai?',
+        a: 'Bilkul! Land Calculator mein aap apni local Laggi (jaise 5.5, 6, 6.5 ya koi bhi manual Hath) daal kar exact Bigha, Kattha, Dhur, Dismil, Sq. Hath aur Sq. Kadi nikal sakte hain.'
+      },
+      {
+        q: 'Mera data safe kaise rehta hai?',
+        a: 'Aapka data 6-Digit Email OTP login ke saath securely sync hota hai. Hum aapka koi bhi personal ya financial data kisi third party ko nahi bechte.'
+      },
+      {
+        q: 'Naye updates aur APK download link kahan milega?',
+        a: 'Sabhi latest updates, video guides aur beta download link hamare official Telegram Channel (@bidikosh_app) aur YouTube (@bidikosh) par milte hain.'
+      }
+    ];
+
+    let activeFeatureId = 'land';
+    let openFaqIdx = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderFeatures() {
+      const tabsEl = document.getElementById('featureTabs');
+      const cardEl = document.getElementById('featureDetailCard');
+
+      tabsEl.innerHTML = FEATURES.map((f) => {
+        const active = f.id === activeFeatureId;
+        return `
+          <button type="button" data-feature="${f.id}"
+            class="feature-tab px-4 py-2.5 rounded-xl border text-sm font-semibold transition flex items-center gap-2 ${
+              active
+                ? 'tab-active'
+                : 'bg-slate-900/80 border-emerald-500/25 text-slate-300 hover:text-white hover:border-emerald-400/50'
+            }">
+            <span>${f.icon}</span>
+            <span>${f.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const cur = FEATURES.find((f) => f.id === activeFeatureId) || FEATURES[0];
+      cardEl.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-950 border border-emerald-400/35 text-amber-300 text-xs font-bold tracking-wide">${cur.badge}</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${cur.icon} ${cur.title}</h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${cur.desc}</p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${cur.points.map((pt) => `
+              <div class="rounded-2xl bg-slate-950/70 border border-emerald-500/20 p-4 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span class="text-sm text-slate-200 leading-snug">${pt}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      tabsEl.querySelectorAll('.feature-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFeatureId = btn.getAttribute('data-feature');
+          renderFeatures();
+        });
+      });
+    }
+
+    function renderFaqs() {
+      const el = document.getElementById('faqList');
+      el.innerHTML = FAQS.map((item, idx) => {
+        const isOpen = idx === openFaqIdx;
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <button type="button" data-faq="${idx}" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-semibold text-white text-sm sm:text-base">${item.q}</span>
+              <span class="text-amber-300 font-bold text-lg shrink-0">${isOpen ? '−' : '+'}</span>
+            </button>
+            ${isOpen ? `<div class="px-5 pb-4 text-sm text-slate-300 leading-relaxed border-t border-emerald-500/15 pt-3">${item.a}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      el.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-faq'));
+          openFaqIdx = openFaqIdx === i ? -1 : i;
+          renderFaqs();
+        });
+      });
+    }
+
+    function setView(viewName, scrollTargetId) {
+      const homeView = document.getElementById('homeView');
+      const privacyView = document.getElementById('privacyView');
+      document.getElementById('mobileMenu').classList.add('hidden');
+
+      if (viewName === 'privacy') {
+        homeView.classList.add('hidden');
+        privacyView.classList.remove('hidden');
+        if (window.location.hash !== '#privacy') {
+          try { history.replaceState(null, '', '#privacy'); } catch (e) {}
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        privacyView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        if (window.location.hash === '#privacy') {
+          try { history.replaceState(null, '', '#home'); } catch (e) {}
+        }
+        if (scrollTargetId) {
+          const target = document.getElementById(scrollTargetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openDownloadModal() {
+      document.getElementById('downloadModal').classList.remove('hidden');
+    }
+
+    function closeDownloadModal() {
+      document.getElementById('downloadModal').classList.add('hidden');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Privacy Policy link copied!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Privacy Policy link copied!');
+      } catch (e) {
+        showToast('Copy failed — please copy from address bar');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function init() {
+      renderFeatures();
+      renderFaqs();
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => setView('home'));
+      document.getElementById('backToHomeBtn').addEventListener('click', () => setView('home'));
+      document.getElementById('headerDownloadBtn').addEventListener('click', openDownloadModal);
+      document.getElementById('heroDownloadBtn').addEventListener('click', openDownloadModal);
+      document.getElementById('closeModalBtn').addEventListener('click', closeDownloadModal);
+      document.getElementById('downloadModal').addEventListener('click', (e) => {
+        if (e.target.id === 'downloadModal') closeDownloadModal();
+      });
+
+      document.getElementById('heroExploreBtn').addEventListener('click', () => setView('home', 'featuresSection'));
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dest = btn.getAttribute('data-nav');
+          if (dest === 'privacy') setView('privacy');
+          else if (dest === 'features') setView('home', 'featuresSection');
+          else if (dest === 'channels') setView('home', 'channelsSection');
+          else setView('home');
+        });
+      });
+
+      document.getElementById('copyPrivacyUrlBtn').addEventListener('click', () => {
+        const base = window.location.href.split('#')[0];
+        copyText(base + '#privacy');
+      });
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#privacy') setView('privacy');
+        else setView('home');
+      });
+
+      if (window.location.hash === '#privacy') {
+        setView('privacy');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
